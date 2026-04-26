@@ -1,155 +1,138 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
 <title>Diabetes Prediction</title>
 
-<!-- Google Font -->
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
 
 <style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: 'Poppins', sans-serif;
-    }
+* { margin:0; padding:0; box-sizing:border-box; font-family:Poppins; }
 
-    body {
-        background: linear-gradient(135deg, #dfe9f3, #ffffff);
-        height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
+body {
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
 
-    .card {
-        width: 80%;
-        max-width: 900px;
-        background: rgba(255, 255, 255, 0.8);
-        backdrop-filter: blur(10px);
-        padding: 30px;
-        border-radius: 20px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-    }
+/* 🔴 Logout Button */
+.logout-btn {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    background: #ff4b5c;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+}
 
-    h1 {
-        font-size: 32px;
-        margin-bottom: 25px;
-        color: #333;
-    }
+.logout-btn:hover {
+    background: #e63b4a;
+}
 
-    .grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-    }
+/* 🧊 Main Card */
+.container {
+    width:90%;
+    max-width:800px;
+    background: rgba(255,255,255,0.15);
+    padding:30px;
+    border-radius:20px;
+    backdrop-filter: blur(15px);
+    color:white;
+}
 
-    .input-group {
-        display: flex;
-        flex-direction: column;
-    }
+h1 { margin-bottom:20px; }
 
-    label {
-        font-size: 14px;
-        margin-bottom: 5px;
-        color: #555;
-    }
+/* Inputs */
+input {
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+}
 
-    input {
-        padding: 12px;
-        border-radius: 10px;
-        border: none;
-        background: #eef1f5;
-        font-size: 14px;
-        transition: 0.3s;
-    }
+/* Button */
+button {
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#00c6ff;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
 
-    input:focus {
-        outline: none;
-        background: #e0e7ff;
-    }
+button:hover {
+    background:#0099cc;
+}
 
-    button {
-        margin-top: 25px;
-        padding: 14px;
-        width: 100%;
-        border: none;
-        border-radius: 12px;
-        background: linear-gradient(135deg, #6a11cb, #2575fc);
-        color: white;
-        font-size: 16px;
-        cursor: pointer;
-        transition: 0.3s;
-    }
+/* Result */
+.result {
+    margin-top:20px;
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+}
 
-    button:hover {
-        transform: scale(1.03);
-        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-    }
+.success { background:#2ecc71; }
+.danger { background:#e74c3c; }
 
-    .result {
-        margin-top: 20px;
-        padding: 15px;
-        border-radius: 12px;
-        font-weight: 500;
-    }
+/* Progress Bar */
+.progress {
+    margin-top:10px;
+    background:#ccc;
+    border-radius:10px;
+    height:10px;
+}
 
-    .success {
-        background: #d4edda;
-        color: #155724;
-    }
-
-    .danger {
-        background: #f8d7da;
-        color: #721c24;
-    }
+.bar {
+    height:10px;
+    border-radius:10px;
+    background:#00c6ff;
+}
 </style>
 </head>
 
 <body>
 
-<div class="card">
-    <h1>Diabetes Prediction</h1>
+<!-- 🔥 Logout Button -->
+<a href="/logout" class="logout-btn">Logout</a>
 
-    <form action="/predict" method="post">
-        <div class="grid">
+<div class="container">
+<h1>Diabetes Prediction</h1>
 
-            <div class="input-group">
-                <label>Pregnancies</label>
-                <input type="number" name="Pregnancies" required>
-            </div>
+<form action="/predict" method="post">
 
-            <div class="input-group">
-                <label>Glucose</label>
-                <input type="number" name="Glucose" required>
-            </div>
+    <input type="number" name="Pregnancies" placeholder="Pregnancies" required>
+    <input type="number" name="Glucose" placeholder="Glucose" required>
+    <input type="number" name="BloodPressure" placeholder="Blood Pressure" required>
+    <input type="number" step="0.1" name="BMI" placeholder="BMI" required>
+    <input type="number" name="Age" placeholder="Age" required>
 
-            <div class="input-group">
-                <label>Blood Pressure</label>
-                <input type="number" name="BloodPressure" required>
-            </div>
+    <button type="submit">Predict</button>
 
-            <div class="input-group">
-                <label>BMI</label>
-                <input type="number" step="0.1" name="BMI" required>
-            </div>
+</form>
 
-            <div class="input-group">
-                <label>Age</label>
-                <input type="number" name="Age" required>
-            </div>
+{% if prediction_text %}
+<div class="result {% if 'not' in prediction_text.lower() %}success{% else %}danger{% endif %}">
+    
+    {{ prediction_text }} <br><br>
 
-        </div>
+    <b>Confidence:</b> {{ probability }}%
 
-        <button type="submit">Diabetes Prediction Test</button>
-    </form>
+    <!-- 📊 Progress Bar -->
+    <div class="progress">
+        <div class="bar" style="width:{{ probability }}%;"></div>
+    </div>
 
-    {% if prediction_text %}
-        <div class="result {% if 'not' in prediction_text.lower() %}success{% else %}danger{% endif %}">
-            {{ prediction_text }}
-        </div>
-    {% endif %}
+</div>
+{% endif %}
+
 </div>
 
 </body>
