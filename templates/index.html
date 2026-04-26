@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Diabetes Prediction</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #dfe9f3, #ffffff);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card {
+        width: 80%;
+        max-width: 900px;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+        font-size: 32px;
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .input-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    label {
+        font-size: 14px;
+        margin-bottom: 5px;
+        color: #555;
+    }
+
+    input {
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        background: #eef1f5;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    input:focus {
+        outline: none;
+        background: #e0e7ff;
+    }
+
+    button {
+        margin-top: 25px;
+        padding: 14px;
+        width: 100%;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.03);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .result {
+        margin-top: 20px;
+        padding: 15px;
+        border-radius: 12px;
+        font-weight: 500;
+    }
+
+    .success {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .danger {
+        background: #f8d7da;
+        color: #721c24;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Diabetes Prediction</h1>
+
+    <form action="/predict" method="post">
+        <div class="grid">
+
+            <div class="input-group">
+                <label>Pregnancies</label>
+                <input type="number" name="Pregnancies" required>
+            </div>
+
+            <div class="input-group">
+                <label>Glucose</label>
+                <input type="number" name="Glucose" required>
+            </div>
+
+            <div class="input-group">
+                <label>Blood Pressure</label>
+                <input type="number" name="BloodPressure" required>
+            </div>
+
+            <div class="input-group">
+                <label>BMI</label>
+                <input type="number" step="0.1" name="BMI" required>
+            </div>
+
+            <div class="input-group">
+                <label>Age</label>
+                <input type="number" name="Age" required>
+            </div>
+
+        </div>
+
+        <button type="submit">Diabetes Prediction Test</button>
+    </form>
+
+    {% if prediction_text %}
+        <div class="result {% if 'not' in prediction_text.lower() %}success{% else %}danger{% endif %}">
+            {{ prediction_text }}
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
